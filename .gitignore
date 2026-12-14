@@ -1,0 +1,35 @@
+# Muhit o'zgaruvchilari va maxfiy tokenlar (HECH QACHON GITGA YUKLANMASIN!)
+.env
+.env.*
+!.env.example
+
+# Ma'lumotlar bazasi va shaxsiy foydalanuvchi ma'lumotlari
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+database/*.db
+
+# Loglar va vaqtinchalik Excel hisobotlar
+logs/
+reports/
+*.log
+*.xlsx
+
+# Python kesh va virtual muhit
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# IDE va OS fayllari
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Loyihaga aloqasiz papkalar
+1-dasturlash/

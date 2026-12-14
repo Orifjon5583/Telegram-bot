@@ -121,7 +121,11 @@ async def cancel_feedback(message: Message, state: FSMContext, is_admin: bool = 
         reply_markup=get_user_main_keyboard(is_admin=is_admin, is_super_admin=is_super_admin),
     )
 
-@router.message(FeedbackState.waiting_for_text, F.text)
+def _not_command(message: Message) -> bool:
+    """Slash-buyruqlar (/start, /id, ...) fikr matni sifatida ketib qolmasligi uchun."""
+    return not (message.text and message.text.startswith("/"))
+
+@router.message(FeedbackState.waiting_for_text, F.text, _not_command)
 async def submit_feedback_text(
     message: Message,
     state: FSMContext,
@@ -164,7 +168,7 @@ async def submit_feedback_text(
             reply_markup=get_user_main_keyboard(is_admin=is_admin, is_super_admin=is_super_admin),
         )
 
-@router.message(FeedbackState.waiting_for_text)
+@router.message(FeedbackState.waiting_for_text, _not_command)
 async def submit_feedback_non_text(message: Message):
     """Foydalanuvchi matndan boshqa format yuborganida ogohlantirish."""
     await message.answer(

@@ -342,7 +342,11 @@ async def cancel_add_admin_msg(message: Message, state: FSMContext):
         reply_markup=get_super_admin_main_keyboard(),
     )
 
-@router.message(AdminManageState.waiting_for_admin_id)
+def _not_command(message: Message) -> bool:
+    """Slash-buyruqlar (/start, /superadmin, ...) FSM holatida ushlanib qolmasligi uchun."""
+    return not (message.text and message.text.startswith("/"))
+
+@router.message(AdminManageState.waiting_for_admin_id, _not_command)
 async def process_add_admin_id(
     message: Message,
     state: FSMContext,

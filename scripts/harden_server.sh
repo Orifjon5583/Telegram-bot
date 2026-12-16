@@ -75,9 +75,15 @@ mkdir -p "${APP_DIR}/database" "${APP_DIR}/logs" "${APP_DIR}/backups"
 chmod 700 "${APP_DIR}/database" "${APP_DIR}/logs" "${APP_DIR}/backups"
 find "${APP_DIR}/database" -type f -name "*.db" -exec chmod 600 {} +
 
-# Har kuni 03:00 da avtomatik backup cron (dublikatsiz)
+# Har kuni 03:00 da avtomatik backup cron (bo'sh crontab bo'lsa ham xatosiz ishlaydi)
 CRON_JOB="0 3 * * * ${APP_DIR}/scripts/backup_db.sh >> ${APP_DIR}/logs/backup.log 2>&1"
-(crontab -l 2>/dev/null | grep -v "scripts/backup_db.sh"; echo "${CRON_JOB}") | crontab -
+EXISTING_CRON="$(crontab -l 2>/dev/null || true)"
+FILTERED_CRON="$(printf '%s\n' "${EXISTING_CRON}" | grep -v "scripts/backup_db.sh" || true)"
+{
+    [[ -n "${FILTERED_CRON}" ]] && printf '%s\n' "${FILTERED_CRON}"
+    printf '%s\n' "${CRON_JOB}"
+} | crontab -
+
 # Darhol birinchi zaxira nusxani yaratish
 "${APP_DIR}/scripts/backup_db.sh"
 

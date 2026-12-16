@@ -10,11 +10,14 @@
 *.sqlite3
 database/*.db
 
-# Loglar va vaqtinchalik Excel hisobotlar
+# Loglar, zaxira nusxalar va vaqtinchalik Excel hisobotlar
 logs/
 reports/
+backups/
 *.log
 *.xlsx
+*.db.bak
+*.gz
 
 # Python kesh va virtual muhit
 __pycache__/

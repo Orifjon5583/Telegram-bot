@@ -155,8 +155,7 @@ async def submit_feedback_text(
     if success:
         confirm_text = (
             f"✅ <b>Rahmat!</b> Sizning fikringiz «{escape_html(center_name)}» mas'ullariga "
-            f"anonim tarzda muvaffaqiyatli yetkazildi.\n\n"
-            f"<b>Murojaat raqami:</b> #{feedback_id}"
+            f"anonim tarzda muvaffaqiyatli yetkazildi."
         )
         await message.answer(
             text=confirm_text,

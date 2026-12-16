@@ -21,6 +21,14 @@ def check_feedback_rate_limit(user_id: int) -> Tuple[bool, str]:
         return True, ""
 
     now = time.monotonic()
+
+    # Botnet / ommaviy spam hujumida xotira to'lib qolmasligi uchun eskirgan yozuvlarni tozalash
+    if len(_user_feedback_times) > 5000:
+        stale_cutoff = now - 600
+        stale_ids = [uid for uid, d in _user_feedback_times.items() if not d or d[-1] < stale_cutoff]
+        for uid in stale_ids:
+            _user_feedback_times.pop(uid, None)
+
     dq = _user_feedback_times[user_id]
     cutoff = now - 600  # 10 daqiqa
     while dq and dq[0] < cutoff:

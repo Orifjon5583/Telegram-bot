@@ -35,6 +35,15 @@ class RateLimitMiddleware(BaseMiddleware):
             return await handler(event, data)
 
         now = time.monotonic()
+
+        # OOM / botnet hujumida xotira to'lib qolmasligi uchun eskirgan yozuvlarni tozalash
+        if len(self._hits) > 5000:
+            stale_cutoff = now - self.window_seconds * 2
+            stale_ids = [uid for uid, d in self._hits.items() if not d or d[-1] < stale_cutoff]
+            for uid in stale_ids:
+                self._hits.pop(uid, None)
+                self._last_warn.pop(uid, None)
+
         dq = self._hits[from_user.id]
         cutoff = now - self.window_seconds
         while dq and dq[0] < cutoff:
